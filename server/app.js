@@ -15,9 +15,10 @@ app.get("/", (req, res) => {
 // Get movies that are currently in theatres
 app.get("/movies", (request, response) => {
   response.header({ "Access-Control-Allow-Origin": "*" });
+  const page = Math.max(1, Number(request.query.page) || 1);
   const options = {
     method: "GET",
-    url: "https://api.themoviedb.org/3/movie/now_playing?language=en-US&page=1",
+    url: `https://api.themoviedb.org/3/movie/now_playing?language=en-US&page=${page}`,
     headers: {
       accept: "application/json",
       Authorization: token,
@@ -58,28 +59,28 @@ app.get("/movie/:id", (request, response) => {
     });
 });
 
-// Get movies images
-// app.get("/images", (request, response) => {
-//   response.header({ "Access-Control-Allow-Origin": "*" });
-//   const options = {
-//     method: "GET",
-//     url: "https://api.themoviedb.org/3/configuration",
-//     headers: {
-//       accept: "application/json",
-//       Authorization:
-//         token
-//     },
-//   };
-//   axios
-//     .request(options)
-//     .then((res) => {
-//       response.send(res.data);
-//       // console.log(res.data);
-//     })
-//     .catch((error) => {
-//       console.error(error);
-//     });
-// });
+// Get movie genres
+app.get("/genres", (request, response) => {
+  response.header({ "Access-Control-Allow-Origin": "*" });
+  const options = {
+    method: "GET",
+    url: "https://api.themoviedb.org/3/genre/movie/list?language=en",
+    headers: {
+      accept: "application/json",
+      Authorization: token,
+    },
+  };
+  axios
+    .request(options)
+    .then((res) => {
+      response.send(res.data);
+      console.log(res.data);
+    })
+    .catch((error) => {
+      console.error(error);
+      response.status(500).send("Couldn't fetch genres");
+    });
+});
 
 app.listen(port, () => {
   console.log(`Now listening on port ${port}`);
