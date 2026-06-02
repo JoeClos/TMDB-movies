@@ -1,38 +1,53 @@
-import React from "react";
+import type { Genre } from "../types";
+import type { MovieFilters, SortOption } from "../utils/filterMovies";
 
-const FilterBar = ({
-  sortByDraft,
-  minRatingDraft,
-  genreFilterDraft,
-  onChangeSort,
-  onChangeRating,
-  onChangeGenre,
+interface MovieFilterBarProps {
+  filters: MovieFilters;
+  genreOptions: Genre[];
+  onChange: (filters: Partial<MovieFilters>) => void;
+  onApply: () => void;
+  onReset: () => void;
+}
+
+const sortOptions: { id: SortOption; label: string }[] = [
+  { id: "popularity", label: "Popularity" },
+  { id: "rating", label: "Rating" },
+  { id: "release_date", label: "Release date" },
+  { id: "title", label: "Title (A-Z)" },
+  { id: "title_desc", label: "Title (Z-A)" },
+];
+
+const ratingOptions = [
+  { id: "all", label: "Any" },
+  { id: "5", label: "5.0+" },
+  { id: "7", label: "7.0+" },
+  { id: "8", label: "8.0+" },
+];
+
+const MovieFilterBar = ({
+  filters,
+  genreOptions,
+  onChange,
   onApply,
   onReset,
-  genreOptions,
-}) => {
+}: MovieFilterBarProps) => {
   return (
     <div className="filters-panel-content">
       <div className="landing-controls">
         <div className="control-group">
           <label>Sort by</label>
           <div className="pill-group">
-            {[
-              { id: "popularity", label: "Popularity" },
-              { id: "rating", label: "Rating" },
-              { id: "release_date", label: "Release date" },
-              { id: "title", label: "Title (A–Z)" },
-              { id: "title_desc", label: "Title (Z–A)" },
-            ].map((opt) => (
+            {sortOptions.map((option) => (
               <button
-                key={opt.id}
+                key={option.id}
                 type="button"
                 className={
-                  "pill-button" + (sortByDraft === opt.id ? " pill-button--active" : "")
+                  "pill-button" +
+                  (filters.sortBy === option.id ? " pill-button--active" : "")
                 }
-                onClick={() => onChangeSort(opt.id)}
+                onClick={() => onChange({ sortBy: option.id })}
               >
-                {opt.label}
+                {option.label}
               </button>
             ))}
           </div>
@@ -40,22 +55,17 @@ const FilterBar = ({
         <div className="control-group">
           <label>Minimum rating</label>
           <div className="pill-group">
-            {[
-              { id: "all", label: "Any" },
-              { id: "5", label: "5.0+" },
-              { id: "7", label: "7.0+" },
-              { id: "8", label: "8.0+" },
-            ].map((opt) => (
+            {ratingOptions.map((option) => (
               <button
-                key={opt.id}
+                key={option.id}
                 type="button"
                 className={
                   "pill-button" +
-                  (minRatingDraft === opt.id ? " pill-button--active" : "")
+                  (filters.minRating === option.id ? " pill-button--active" : "")
                 }
-                onClick={() => onChangeRating(opt.id)}
+                onClick={() => onChange({ minRating: option.id })}
               >
-                {opt.label}
+                {option.label}
               </button>
             ))}
           </div>
@@ -67,9 +77,9 @@ const FilterBar = ({
               type="button"
               className={
                 "pill-button" +
-                (genreFilterDraft === "all" ? " pill-button--active" : "")
+                (filters.genreId === "all" ? " pill-button--active" : "")
               }
-              onClick={() => onChangeGenre("all")}
+              onClick={() => onChange({ genreId: "all" })}
             >
               Any
             </button>
@@ -79,11 +89,9 @@ const FilterBar = ({
                 type="button"
                 className={
                   "pill-button" +
-                  (String(genreFilterDraft) === String(id)
-                    ? " pill-button--active"
-                    : "")
+                  (filters.genreId === String(id) ? " pill-button--active" : "")
                 }
-                onClick={() => onChangeGenre(String(id))}
+                onClick={() => onChange({ genreId: String(id) })}
               >
                 {name}
               </button>
@@ -103,5 +111,4 @@ const FilterBar = ({
   );
 };
 
-export default FilterBar;
-
+export default MovieFilterBar;

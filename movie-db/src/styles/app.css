@@ -247,7 +247,7 @@ html{
 }
 
 .movie-meta span::before {
-  content: "• ";
+  content: "\2022 ";
 }
 
 .movie-meta span:first-child::before {
@@ -280,6 +280,30 @@ html{
 
 .read-more-icon {
   font-size: 0.75rem;
+}
+
+.status-message {
+  color: #e5e7eb;
+}
+
+.movie-details {
+  color: white;
+}
+
+.movie-details-header {
+  text-align: center;
+}
+
+.movie-details-list {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.movie-details-backdrop {
+  max-width: 100%;
+  border-radius: 12px;
 }
 
 .link-to-movie {
